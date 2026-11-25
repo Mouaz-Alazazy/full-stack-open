@@ -17,12 +17,26 @@ const Average = (props) => {
 }
 
 const Positive = (props) => {
-  if(props.good === 0)
+  if (props.good === 0)
     return (
-  <p>positive 0%</p>
+      <p>positive 0%</p>
     )
   return (
     <p>positive {props.good / props.total * 100}%</p>
+  )
+}
+
+const Statistics = (props) => {
+  return (
+    <div>
+      <h1>statistics</h1>
+      <p>good {props.good}</p>
+      <p>neutral {props.neutral}</p>
+      <p>bad {props.bad}</p>
+      <p>all {props.total}</p>
+      <Average good={props.good} bad={props.bad} total={props.total} />
+      <Positive good={props.good} total={props.total} />
+    </div>
   )
 }
 
@@ -51,15 +65,12 @@ const App = () => {
       <Button onClick={handleGood} text="good" />
       <Button onClick={handleNeutral} text="neurtral" />
       <Button onClick={handleBad} text="bad" />
-      <div>
-        <h2>statistics</h2>
-        <p>good {good}</p>
-        <p>neutral {neutral}</p>
-        <p>bad {bad}</p>
-        <p>all {total}</p>
-        <Average good={good} bad={bad} total={total} />
-        <Positive good={good} total={total} />
-      </div>
+      <Statistics
+        good={good}
+        bad={bad}
+        neutral={neutral}
+        total={total}
+      />
     </div>
   )
 }
