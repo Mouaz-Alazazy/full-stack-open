@@ -26,6 +26,24 @@ const Positive = (props) => {
   )
 }
 
+const StatisticLine = (props) => {
+  if (props.text === "average")
+    return (
+      <>
+        <Average props={props} />
+      </>
+    )
+  else if (props.text === "positive")
+    return (
+      <>
+        <Positive props={props} />
+      </>
+    )
+  return (
+    <Button props={props} />
+  )
+}
+
 const Statistics = (props) => {
   if (props.total === 0)
     return (
