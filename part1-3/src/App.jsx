@@ -9,20 +9,32 @@ const Button = (props) => {
 const Average = (props) => {
   if (props.props.total === 0)
     return (
-      <p>average 0</p>
+      <tr>
+        <td>average</td>
+        <td>0</td>
+      </tr>
     )
   return (
-    <p>average {(props.props.good * 1 - props.props.bad) / props.props.total}</p>
+    <tr>
+      <td>average</td>
+      <td>{(props.props.good * 1 - props.props.bad) / props.props.total}</td>
+    </tr>
   )
 }
 
 const Positive = (props) => {
   if (props.props.good === 0)
     return (
-      <p>positive 0%</p>
+      <tr>
+        <td>positive</td>
+        <td>0%</td>
+      </tr>
     )
   return (
-    <p>positive {props.props.good / props.props.total * 100}%</p>
+    <tr>
+      <td>positive</td>
+      <td>{props.props.good / props.props.total * 100}%</td>
+    </tr>
   )
 }
 
@@ -39,20 +51,32 @@ const StatisticLine = (props) => {
         <Positive props={props.value} />
       </>
     )
-  else if(props.text === "good")
-  return (
-    <p>good {props.value}</p>
+  else if (props.text === "good")
+    return (
+      <tr>
+        <td>good</td>
+        <td>{props.value}</td>
+      </tr>
     )
   else if (props.text === "neutral")
     return (
-      <p>neutral {props.value}</p>
+      <tr>
+        <td>neutral</td>
+        <td>{props.value}</td>
+      </tr>
     )
   else if (props.text === "bad")
     return (
-      <p>bad {props.value}</p>
+      <tr>
+        <td>bad </td>
+        <td>{props.value}</td>
+      </tr>
     )
   return (
-    <p>all {props.value}</p>
+    <tr>
+      <td>all</td>
+      <td>{props.value}</td>
+    </tr>
   )
 }
 
@@ -72,12 +96,21 @@ const Statistics = (props) => {
     )
   return (
     <div>
-      <StatisticLine text="good" value={props.good} />
-      <StatisticLine text="neutral" value={props.neutral} />
-      <StatisticLine text="bad" value={props.bad} />
-      <StatisticLine text="total" value={props.total} />
-      <StatisticLine text="average" value={obj} />
-      <StatisticLine text="positive" value={obj} />
+      <h1>Statistics</h1>
+      <table>
+        <thead>
+          <StatisticLine text="good" value={props.good} />
+        </thead>
+        <tbody>
+          <StatisticLine text="neutral" value={props.neutral} />
+          <StatisticLine text="bad" value={props.bad} />
+          <StatisticLine text="total" value={props.total} />
+        </tbody>
+        <tfoot>
+          <StatisticLine text="average" value={obj} />
+          <StatisticLine text="positive" value={obj} />
+        </tfoot>
+      </table>
     </div>
   )
 }
