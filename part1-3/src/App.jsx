@@ -7,22 +7,22 @@ const Button = (props) => {
 }
 
 const Average = (props) => {
-  if (props.total === 0)
+  if (props.props.total === 0)
     return (
       <p>average 0</p>
     )
   return (
-    <p>average {(props.good * 1 - props.bad) / props.total}</p>
+    <p>average {(props.props.good * 1 - props.props.bad) / props.props.total}</p>
   )
 }
 
 const Positive = (props) => {
-  if (props.good === 0)
+  if (props.props.good === 0)
     return (
       <p>positive 0%</p>
     )
   return (
-    <p>positive {props.good / props.total * 100}%</p>
+    <p>positive {props.props.good / props.props.total * 100}%</p>
   )
 }
 
@@ -30,21 +30,39 @@ const StatisticLine = (props) => {
   if (props.text === "average")
     return (
       <>
-        <Average props={props} />
+        <Average props={props.value} />
       </>
     )
   else if (props.text === "positive")
     return (
       <>
-        <Positive props={props} />
+        <Positive props={props.value} />
       </>
     )
+  else if(props.text === "good")
   return (
-    <Button props={props} />
+    <p>good {props.value}</p>
+    )
+  else if (props.text === "neutral")
+    return (
+      <p>neutral {props.value}</p>
+    )
+  else if (props.text === "bad")
+    return (
+      <p>bad {props.value}</p>
+    )
+  return (
+    <p>all {props.value}</p>
   )
 }
 
 const Statistics = (props) => {
+  const obj = {
+    good: props.good,
+    bad: props.bad,
+    neutral: props.neutral,
+    total: props.total
+  }
   if (props.total === 0)
     return (
       <div>
@@ -54,13 +72,12 @@ const Statistics = (props) => {
     )
   return (
     <div>
-      <h1>statistics</h1>
-      <p>good {props.good}</p>
-      <p>neutral {props.neutral}</p>
-      <p>bad {props.bad}</p>
-      <p>all {props.total}</p>
-      <Average good={props.good} bad={props.bad} total={props.total} />
-      <Positive good={props.good} total={props.total} />
+      <StatisticLine text="good" value={props.good} />
+      <StatisticLine text="neutral" value={props.neutral} />
+      <StatisticLine text="bad" value={props.bad} />
+      <StatisticLine text="total" value={props.total} />
+      <StatisticLine text="average" value={obj} />
+      <StatisticLine text="positive" value={obj} />
     </div>
   )
 }
