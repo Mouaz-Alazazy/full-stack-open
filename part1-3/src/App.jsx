@@ -1,5 +1,14 @@
 import { useState } from 'react'
 
+const MostVoted = (props) => {
+  return (
+    <div>
+      <h1>Anecdote with most vote</h1>
+      <p>{props.text}</p>
+    </div>
+  )
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -11,7 +20,7 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
     'The only way to go fast, is to go well.'
   ]
-   
+
   const [selected, setSelected] = useState(0)
   const [voted, setVoted] = useState(Array(anecdotes.length).fill(0));
 
@@ -27,11 +36,13 @@ const App = () => {
 
   return (
     <div>
+      <h1>Anecdote of the day</h1>
       {anecdotes[selected]}
       <br />
       <p>has {voted[selected]} votes</p>
       <button onClick={handleVote}>vote</button>
       <button onClick={handleRandomSelected}>next anecdotes</button>
+      <MostVoted text={anecdotes[voted.indexOf(Math.max(...voted))]} />
     </div>
   )
 }
