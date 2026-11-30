@@ -13,16 +13,24 @@ const App = () => {
   ]
    
   const [selected, setSelected] = useState(0)
+  const [voted, setVoted] = useState(Array(anecdotes.length).fill(0));
 
   const handleRandomSelected = () => {
     setSelected(Math.floor(Math.random() * anecdotes.length));
-    console.log(selected);
+  }
+
+  const handleVote = () => {
+    const copy = [...voted];
+    copy[selected] += 1;
+    setVoted(copy);
   }
 
   return (
     <div>
       {anecdotes[selected]}
-      <br/>
+      <br />
+      <p>has {voted[selected]} votes</p>
+      <button onClick={handleVote}>vote</button>
       <button onClick={handleRandomSelected}>next anecdotes</button>
     </div>
   )
